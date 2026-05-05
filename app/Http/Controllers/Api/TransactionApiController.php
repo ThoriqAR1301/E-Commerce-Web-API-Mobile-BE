@@ -7,7 +7,7 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\OrderUpdate;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+
 
 class TransactionApiController extends Controller
 {
@@ -64,7 +64,7 @@ class TransactionApiController extends Controller
                     'id'          => $order->product->id,
                     'nama_barang' => $order->product->nama_barang,
                     'harga'       => $order->product->harga,
-                    'gambar_url'  => $order->product->gambar ? Storage::url($order->product->gambar) : null,
+                    'gambar_url' => $order->product->gambar ? url('storage/' . $order->product->gambar) : null,
                 ],
             ];
         });
